@@ -1,0 +1,32 @@
+modules:
+  macro:
+    - key: dashboard-proyectos-hello-world
+      resource: main
+      resolver:
+        function: resolver
+      title: dashboard proyectos
+      description: Dashboard de proyectos Jira
+      config:
+        resource: macro-config
+        viewportSize: medium
+        title: Configurar dashboard
+  function:
+    - key: resolver
+      handler: index.handler
+
+resources:
+  - key: main
+    path: static/hello-world/build
+  - key: macro-config
+    path: static/macro-config/build
+
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/95ac80a5-8066-454c-9ac0-d90ac54cb6e2
+
+permissions:
+  scopes:
+    - read:jira-work
