@@ -5,11 +5,8 @@ modules:
       resolver:
         function: resolver
       title: dashboard proyectos
-      description: Dashboard de proyectos Jira
-      config:
-        resource: macro-config
-        viewportSize: medium
-        title: Configurar dashboard
+      description: Dashboard de proyectos Jira con filtros dinámicos
+
   function:
     - key: resolver
       handler: index.handler
@@ -17,8 +14,6 @@ modules:
 resources:
   - key: main
     path: static/hello-world/build
-  - key: macro-config
-    path: static/macro-config/build
 
 app:
   runtime:
@@ -30,3 +25,4 @@ app:
 permissions:
   scopes:
     - read:jira-work
+    - write:jira-work

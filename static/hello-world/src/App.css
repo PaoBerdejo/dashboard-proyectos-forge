@@ -1,46 +1,180 @@
-.dashboard-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 14px;
-  padding: 8px;
+/* =========================================
+   1. ESTILOS GLOBALES Y BASE
+   ========================================= */
+* {
+  box-sizing: border-box;
 }
 
+body {
+  background-color: #04081c; /* Fondo negro azabache */
+  margin: 0;
+  color: white;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.main-wrapper {
+  background-color: #04081c;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* =========================================
+   2. ENCABEZADO (HEADER)
+   ========================================= */
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #2a2d3e;
+}
+
+.header-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.subtitle {
+  color: #7d2dfb; /* Púrpura neón */
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.director-title {
+  margin: 8px 0 0;
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: #ffffff;
+}
+
+/* =========================================
+   3. PANTALLAS DE SELECCIÓN Y BÚSQUEDA
+   ========================================= */
+.selection-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
+}
+
+.search-container {
+  background-color: #12141d; /* Estética dark mode */
+  padding: 40px;
+  border-radius: 12px;
+  border: 1px solid #2a2d3e;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  width: 100%;
+  max-width: 500px;
+  text-align: center;
+}
+
+.category-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.category-grid button {
+  background: #0a0e21;
+  color: #bb8fce;
+  border: 1px solid #2a2d3e;
+  padding: 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.category-grid button:hover {
+  border-color: #7d2dfb;
+  background: #1c1f2b;
+  color: white;
+  box-shadow: 0 0 10px rgba(125, 45, 251, 0.2);
+}
+
+.custom-select {
+  width: 100%;
+  background-color: #0a0e21;
+  color: white;
+  padding: 12px;
+  border: 1px solid #2a2d3e;
+  border-radius: 6px;
+  margin: 20px 0;
+  font-size: 1rem;
+  outline: none;
+}
+
+.custom-select:focus {
+  border-color: #7d2dfb;
+}
+
+.back-link {
+  background: none;
+  border: none;
+  color: #bb8fce;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  display: block;
+  text-align: left;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* =========================================
+   4. DASHBOARD GRID (4 COLUMNAS)
+   ========================================= */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)); /* Limitado a 4 por fila */
+  gap: 14px;
+  padding: 8px;
+  width: 100%;
+}
+
+/* =========================================
+   5. TARJETAS (CARDS)
+   ========================================= */
 .card-dashboard {
   background-color: #12141d;
   color: white;
-  padding: 18px;
+  padding: 14px;
   border-radius: 12px;
-  font-family: 'Segoe UI', Tahoma, sans-serif;
   border: 1px solid #2a2d3e;
   box-shadow: 0 8px 24px rgba(0,0,0,0.35);
-}
-
-.small-card {
-  max-width: 100%;
-  min-height: 170px;
+  height: 190px;
+  display: flex;
+  flex-direction: column;
 }
 
 .card-header {
   display: flex;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   align-items: flex-start;
 }
 
 .project-name {
-  margin: 0 0 10px 0;
-  font-size: 0.95rem;
+  margin: 0 0 8px 0;
+  font-size: 0.82rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  line-height: 1.25;
+  letter-spacing: 0.3px;
+  line-height: 1.2;
 }
 
 .issue-key {
   color: #bb8fce;
-  font-size: 0.72rem;
+  font-size: 0.65rem;
   font-weight: 700;
-  white-space: nowrap;
 }
 
 .status-pill {
@@ -49,76 +183,114 @@
   background-color: #6c3483;
   border: 1px solid #bb8fce;
   border-radius: 999px;
-  padding: 3px 9px;
-  font-size: 0.68rem;
+  padding: 3px 10px;
+  font-size: 0.6rem;
   font-weight: 700;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
+  width: fit-content;
 }
 
+/* =========================================
+   6. BARRAS DE PROGRESO (SOLO MORADOS)
+   ========================================= */
 .progress-block {
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .progress-tag {
-  font-size: 0.65rem;
+  font-size: 0.6rem;
   color: #a0a0a0;
-  text-align: center;
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 
 .progress-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .bar-container {
   flex-grow: 1;
   background-color: #2a2d3e;
-  height: 10px;
+  height: 9px;
   border-radius: 6px;
   overflow: hidden;
 }
 
 .bar-active {
-  background-color: #bb8fce;
+  /* Degradado limitado exclusivamente a tonos morados */
+  background: linear-gradient(90deg, #6c3483 0%, #bb8fce 100%);
   height: 100%;
   border-radius: 6px;
 }
 
 .percentage-display {
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.78rem;
   color: #ffffff;
-  min-width: 48px;
+  min-width: 42px;
   text-align: right;
 }
 
 .line-divider {
   border: 0;
   border-top: 1px solid #2a2d3e;
-  margin: 12px 0;
+  margin: 10px 0;
 }
 
+/* =========================================
+   7. FOOTER DE TARJETA
+   ========================================= */
 .footer-flex {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
-  font-size: 0.72rem;
-  line-height: 1.3;
+  gap: 8px;
+  font-size: 0.62rem;
+  line-height: 1.25;
+  margin-top: auto;
 }
 
 .field-label {
   color: #7a7a7a;
-  margin-right: 4px;
+  margin-right: 3px;
+}
+
+/* =========================================
+   8. BOTONES Y ESTADOS
+   ========================================= */
+.new-request-btn {
+  background-color: #7d2dfb;
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.85rem;
+  box-shadow: 0 0 10px rgba(125, 45, 251, 0.4);
+  transition: all 0.2s ease-in-out;
+}
+
+.new-request-btn:hover:not(:disabled) {
+  background-color: #6a21e0;
+  box-shadow: 0 0 15px rgba(125, 45, 251, 0.6);
+}
+
+.new-request-btn:disabled {
+  background-color: #2a2d3e;
+  color: #7a7a7a;
+  cursor: not-allowed;
+  box-shadow: none;
 }
 
 .loading-box,
 .error-box {
-  font-family: 'Segoe UI', Tahoma, sans-serif;
-  padding: 16px;
-  color: white;
+  padding: 30px;
+  text-align: center;
   background-color: #12141d;
-  border-radius: 8px;
+  border-radius: 12px;
+  border: 1px solid #2a2d3e;
+  margin: 50px auto;
+  max-width: 400px;
 }
